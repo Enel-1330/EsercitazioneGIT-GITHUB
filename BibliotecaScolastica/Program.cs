@@ -44,11 +44,14 @@ namespace BibliotecaScolastica
             int pagine = int.Parse(Console.ReadLine());
             Libro nuovoLibro = new Libro(autore, titolo, anno, editore, pagine);
             Biblioteca.AggiungiLibro(nuovoLibro);
+            Console.WriteLine("Libro aggiunto correttamente!");
         }
 
         public static void Operazione2CercaTitoloLibro()
         {
-            Console.WriteLine("");
+            Console.WriteLine("Inserisci il titolo del libro che vuoi cercare:");
+            string titolo = Console.ReadLine();
+            Bioblioteca.CercaLibro(titolo);
         }
     }
 }
