@@ -33,7 +33,7 @@ namespace BibliotecaScolastica
         {
             Libro libroTrovato = Lista.FirstOrDefault();
 
-            for(int i=0; i<Lista.Lenght; i++)
+            for(int i=0; i<Lista.Count; i++)
             {
                 if(Lista[i].Titolo == titolo)
                 {
@@ -46,9 +46,9 @@ namespace BibliotecaScolastica
         
         public List<Libro> CercaLibriAutore(string autore)
         {
-            Lista<Libro> libriAutore = new Lista<Libro> ();
+            List<Libro> libriAutore = new List<Libro> ();
 
-            for(int i=0;i<Lista.Lenght;i++)
+            for(int i=0;i<Lista.Count;i++)
             {
                 if (Lista[i].Autore == autore)
                 {

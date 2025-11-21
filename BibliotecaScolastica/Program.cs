@@ -10,6 +10,12 @@ namespace BibliotecaScolastica
     {
         static void Main(string[] args)
         {
+            string nome = "BibliotecaScuolaPrimariaMartorano";
+            string indirizzo = "Via cerchia di Martorano";
+            decimal apertura = 9.30m;
+            decimal chiusura = 22.0m;
+            Biblioteca bibliotecaScuola = new Biblioteca(nome, indirizzo, apertura, chiusura);
+
             Console.WriteLine("Benvenuto nella biblioteca scolastica");
             Console.WriteLine("Quali operazioni vuoi fare?");
             Console.WriteLine("1. Aggiungi un libro alla biblioteca\n2. Cerca un libro della biblioteca\n3. Cerca i libri di un autore\n4. Sapere il numero totale di libri\n5. Esci");
@@ -20,17 +26,20 @@ namespace BibliotecaScolastica
             switch(risposta)
             {
                 case 1:
-                    Operazione1AggiungiLibro();
+                    Libro nuovoLibro = Operazione1AggiungiLibro();
+                    bibliotecaScuola.AggiungiLibro(nuovoLibro);
+                    Console.WriteLine("Libro aggiunto correttamente!");
                     break;
 
                 case 2:
-                    Operazione2CercaTitoloLibro();
+                    string titolo = Operazione2CercaTitoloLibro();
+                    bibliotecaScuola.CercaTitoloLibro(titolo);
                     break;
                     
             }
         }
 
-        public static void Operazione1AggiungiLibro()
+        public static Libro Operazione1AggiungiLibro()
         {
             Console.WriteLine("Inserisci l'autore del nuovo libro:");
             string autore = Console.ReadLine();
@@ -43,15 +52,14 @@ namespace BibliotecaScolastica
             Console.WriteLine("Inserisci infine il numero di pagine:");
             int pagine = int.Parse(Console.ReadLine());
             Libro nuovoLibro = new Libro(autore, titolo, anno, editore, pagine);
-            Biblioteca.AggiungiLibro(nuovoLibro);
-            Console.WriteLine("Libro aggiunto correttamente!");
+            return nuovoLibro;
         }
 
-        public static void Operazione2CercaTitoloLibro()
+        public static string Operazione2CercaTitoloLibro()
         {
             Console.WriteLine("Inserisci il titolo del libro che vuoi cercare:");
             string titolo = Console.ReadLine();
-            Bioblioteca.CercaLibro(titolo);
+            return titolo;
         }
     }
 }
