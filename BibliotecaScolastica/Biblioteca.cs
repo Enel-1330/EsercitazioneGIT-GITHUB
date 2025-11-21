@@ -59,6 +59,10 @@ namespace BibliotecaScolastica
             return libriAutore;
         }
 
-        public int LibriTotali()
+        public int LibriTotali() 
+        {
+            return Lista.Count;
+        }
+
     }
 }
