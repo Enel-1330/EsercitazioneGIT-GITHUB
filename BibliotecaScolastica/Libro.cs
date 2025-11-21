@@ -8,5 +8,12 @@ namespace BibliotecaScolastica
 {
     internal class Libro
     {
+        public string Autore {  get; set; }
+        public string Titolo { get; set; }
+        public int DataPubblicazione {  get; set; }
+        public string Editore { get; set; }
+        public int Pagine { get; set; }
+
+
     }
 }
